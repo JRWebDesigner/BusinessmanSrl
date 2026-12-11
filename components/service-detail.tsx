@@ -1,43 +1,48 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
   ArrowDown,
   ArrowRight,
-  BriefcaseBusiness,
-  Building2,
+  Activity,
+  BadgeCheck,
+  Boxes,
   Check,
-  FileCheck2,
-  Globe2,
-  Scale,
+  FileText,
+  Landmark,
+  Search,
   ShieldCheck,
+  UsersRound,
 } from 'lucide-react'
 import type { ServicePageData } from '@/lib/services'
 import { servicePages } from '@/lib/services'
 
-const serviceIcons = [FileCheck2, ShieldCheck, Globe2, Building2, Scale, BriefcaseBusiness]
+const serviceIcons = [FileText, BadgeCheck, Landmark, Activity, UsersRound, Boxes, ShieldCheck, Search]
 
 export function ServiceDetail({ service }: { service: ServicePageData }) {
   const serviceIndex = servicePages.findIndex((item) => item.slug === service.slug)
   const Icon = serviceIcons[serviceIndex]
   const otherServices = servicePages.filter((item) => item.slug !== service.slug)
+  const [activeSection, setActiveSection] = useState('servicio-detalle')
 
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>('.service-reveal')
+    const sectionIds = ['servicio-detalle', 'alcance', 'dudas', 'mas-servicios']
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null)
+
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-            observer.unobserve(entry.target)
-          }
-        })
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((first, second) => second.intersectionRatio - first.intersectionRatio)
+        if (visibleSections[0]) setActiveSection(visibleSections[0].target.id)
       },
-      { threshold: 0.15 },
+      { rootMargin: '-18% 0px -62% 0px', threshold: [0, .01] },
     )
 
-    elements.forEach((element) => observer.observe(element))
+    sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
   }, [])
 
@@ -66,12 +71,11 @@ export function ServiceDetail({ service }: { service: ServicePageData }) {
       </section>
 
       <nav className="service-page-nav" aria-label={`Secciones de ${service.title}`}>
-        <span>{service.number} / Secciones</span>
-        <a href="#servicio-detalle">El servicio</a>
-        <a href="#beneficios">Beneficios</a>
-        <a href="#requisitos">Qué preparar</a>
-        <a href="#proceso-servicio">El proceso</a>
-        <a href="#dudas">Preguntas</a>
+        <span>{service.number} / Detalle</span>
+        <a className={activeSection === 'servicio-detalle' ? 'is-active' : ''} aria-current={activeSection === 'servicio-detalle' ? 'location' : undefined} href="#servicio-detalle">El servicio</a>
+        <a className={activeSection === 'alcance' ? 'is-active' : ''} aria-current={activeSection === 'alcance' ? 'location' : undefined} href="#alcance">Qué incluye</a>
+        <a className={activeSection === 'dudas' ? 'is-active' : ''} aria-current={activeSection === 'dudas' ? 'location' : undefined} href="#dudas">Preguntas</a>
+        <a className={activeSection === 'mas-servicios' ? 'is-active' : ''} aria-current={activeSection === 'mas-servicios' ? 'location' : undefined} href="#mas-servicios">Más soluciones</a>
       </nav>
 
       <section id="servicio-detalle" className="service-overview service-reveal">
@@ -86,53 +90,21 @@ export function ServiceDetail({ service }: { service: ServicePageData }) {
         </div>
       </section>
 
-      <section id="beneficios" className="service-benefits">
+      <section id="alcance" className="service-benefits">
         <div className="service-section-heading service-reveal">
-          <div className="section-label">/ Lo que obtienes</div>
-          <h2>Un camino más<br /><span>claro y acompañado.</span></h2>
+          <div className="section-label">/ Alcance del servicio</div>
+          <h2>Experiencia técnica.<br /><span>Soluciones concretas.</span></h2>
         </div>
         <div className="service-benefit-grid">
-          {service.benefits.map((benefit, index) => (
-            <article className="service-benefit-card service-reveal" key={benefit.title}>
+          {service.offerings.map((offering, index) => (
+            <article className="service-benefit-card service-reveal" key={offering.title}>
               <span>{String(index + 1).padStart(2, '0')}</span>
-              <h3>{benefit.title}</h3>
-              <p>{benefit.text}</p>
+              <h3>{offering.title}</h3>
+              <p>{offering.text}</p>
               <Check aria-hidden="true" />
             </article>
           ))}
         </div>
-      </section>
-
-      <section id="requisitos" className="service-requirements service-reveal">
-        <div className="service-requirements-heading">
-          <div className="section-label">/ Antes de empezar</div>
-          <h2>¿Qué conviene<br /><span>tener a mano?</span></h2>
-          <p>Los requisitos exactos dependen de cada caso. Esta información nos ayuda a orientarte desde la primera conversación.</p>
-        </div>
-        <div className="service-requirements-list">
-          {service.requirements.map((requirement, index) => (
-            <article key={requirement.title}>
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <div><h3>{requirement.title}</h3><p>{requirement.text}</p></div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="proceso-servicio" className="service-process">
-        <div className="service-section-heading service-reveal">
-          <div className="section-label">/ Nuestra forma de trabajar</div>
-          <h2>De la primera charla<br /><span>al siguiente paso.</span></h2>
-        </div>
-        <ol className="service-process-list">
-          {service.steps.map((step, index) => (
-            <li className="service-reveal" key={step.title}>
-              <span className="service-process-number">{String(index + 1).padStart(2, '0')}</span>
-              <div><h3>{step.title}</h3><p>{step.text}</p></div>
-              <ArrowRight aria-hidden="true" />
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section id="dudas" className="service-faq service-reveal">
@@ -146,13 +118,13 @@ export function ServiceDetail({ service }: { service: ServicePageData }) {
           {service.faqs.map((faq, index) => (
             <details className="faq-item" key={faq.question}>
               <summary><span className="faq-number">{String(index + 1).padStart(2, '0')}</span><span>{faq.question}</span><span className="faq-toggle" aria-hidden="true" /></summary>
-              <p>{faq.answer}</p>
+              <p><span>{faq.answer}</span></p>
             </details>
           ))}
         </div>
       </section>
 
-      <section className="service-more">
+      <section className="service-more" id="mas-servicios">
         <div className="service-more-heading service-reveal">
           <div className="section-label">/ Más soluciones</div>
           <h2>Explora otros<br /><span>servicios.</span></h2>
@@ -167,10 +139,10 @@ export function ServiceDetail({ service }: { service: ServicePageData }) {
       </section>
 
       <section className="service-contact">
-        <div className="section-label">/ Un buen siguiente paso</div>
-        <h2>Hablemos de<br /><span>lo que necesitas.</span></h2>
-        <p>Cuéntanos tu caso y te orientaremos con claridad, sin compromiso.</p>
-        <Link className="button button--dark" href="/contacto">Contactar a nuestro equipo <ArrowRight aria-hidden="true" /></Link>
+        <div className="section-label service-reveal">/ Un buen siguiente paso</div>
+        <h2 className="service-reveal">Hablemos de<br /><span>lo que necesitas.</span></h2>
+        <p className="service-reveal">Cuéntanos tu caso para conversar sobre el alcance de la gestión.</p>
+        <Link className="button button--dark service-reveal" href="/contacto">Contactar a nuestro equipo <ArrowRight aria-hidden="true" /></Link>
       </section>
 
     </main>

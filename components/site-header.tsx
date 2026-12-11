@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -52,7 +51,7 @@ export function SiteHeader() {
   return (
     <header className={`site-header ${scrollY > 32 ? 'site-header--scrolled' : ''} ${menuOpen ? 'site-header--menu-open' : ''}`}>
       <Link href="/#inicio" className="brand" aria-label="Businessman Advisor, inicio">
-        <img src="./logo.png" alt="Businessman Advisor"/>
+        <img src="/logo.png" alt="Businessman Advisor" />
       </Link>
       <nav ref={navigationRef} id="site-navigation" className={`main-nav ${menuOpen ? 'main-nav--open' : ''}`} aria-label="Navegación principal">
         <details className="nav-services">

@@ -1,8 +1,7 @@
 export const office = {
-  address: 'Calle Presbítero Medina, a pasos de la cancha Luis Lastra, La Paz, Bolivia',
-  phone: '+591 7456 1287',
-  whatsappNumber: '59174561287',
-  email: 'comercial@businessmansrl.com',
-  hours: 'Lunes a viernes, de 9:00 a. m. a 6:30 p. m.',
-  mapSearch: 'Calle Presbítero Medina, a pasos de la cancha Luis Lastra, La Paz, Bolivia',
+  address: 'Calle José María Camacho, Edif. Miguelina #1779, planta baja, oficina L4, La Paz, Bolivia',
+  phone: '+591 65591757',
+  whatsappNumber: '59165591757',
+  email: 'info@businessmansrl.com',
+  mapSearch: 'Calle José María Camacho, Edif. Miguelina #1779, planta baja, oficina L4, La Paz, Bolivia',
 }

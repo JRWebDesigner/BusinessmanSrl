@@ -17,7 +17,7 @@ export function ContactForm() {
     const message = String(formData.get('message') ?? '').trim()
 
     const text = [
-      'Hola, quiero hacer una consulta a Businessman Advisor.',
+      'Hola, quiero hacer una consulta a Businessman SRL.',
       `Nombre: ${name}`,
       `Correo: ${email}`,
       `Servicio de interés: ${service || 'Quisiera orientación'}`,
@@ -35,7 +35,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form contact-reveal" onSubmit={handleSubmit}>
       <div className="contact-form-fields">
         <label>
           <span>Nombre</span>

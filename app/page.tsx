@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     question: '¿Dónde está ubicada la oficina?',
-    answer: 'La oficina se encuentra en la calle José María Camacho, Edif. Miguelina #1779, planta baja, oficina L4, en La Paz, Bolivia.',
+    answer: 'La oficina se encuentra en la Calle Presbítero Medina a media cuadra del Estadio Luis Lastra, número de puerta #2959, La Paz, Bolivia.',
   },
 ]
 
@@ -562,18 +562,18 @@ export default function Page() {
           <h2>Estamos cerca.<br /><span>Hablemos en persona.</span></h2>
           <p>Visítanos en nuestra oficina en La Paz o contáctanos por teléfono y correo electrónico.</p>
           <address>{office.address}</address>
-          <a className="button button--dark" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapSearch)}`} target="_blank" rel="noreferrer">
+          <a className="button button--dark" href={office.mapUrl} target="_blank" rel="noreferrer">
             Ver ubicación en Google Maps <ArrowRight aria-hidden="true" />
           </a>
         </div>
         <div className="home-location-map interactive-card scroll-reveal" onPointerMove={handleInteractivePointerMove} onPointerLeave={resetInteractivePointer}>
           <iframe
             title="Mapa de la oficina de Businessman SRL en La Paz"
-            src={`https://maps.google.com/maps?q=${encodeURIComponent(office.mapSearch)}&output=embed`}
+            src={office.mapEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapSearch)}`} target="_blank" rel="noreferrer">
+          <a href={office.mapUrl} target="_blank" rel="noreferrer">
             <span>La Paz · Bolivia</span><span>Abrir indicaciones <ArrowRight aria-hidden="true" /></span>
           </a>
         </div>

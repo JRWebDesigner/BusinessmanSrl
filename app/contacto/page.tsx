@@ -9,9 +9,6 @@ export const metadata: Metadata = {
   description: 'Contacta a Businessman SRL en La Paz para consultar sus servicios de asesoría, regulación, calidad, traducciones y logística.',
 }
 
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapSearch)}`
-const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(office.mapSearch)}&output=embed`
-
 export default function ContactPage() {
   return (
     <main className="site-shell contact-page">
@@ -29,7 +26,7 @@ export default function ContactPage() {
       <section className="contact-information" aria-label="Información de contacto y ubicación">
         <article className="contact-reveal">
           <MapPin aria-hidden="true" />
-          <div><h2>Visítanos</h2><address>{office.address}</address><a href={mapUrl} rel="noreferrer" target="_blank">Abrir en Google Maps <ArrowRight aria-hidden="true" /></a></div>
+          <div><h2>Visítanos</h2><address>{office.address}</address><a href={office.mapUrl} rel="noreferrer" target="_blank">Abrir en Google Maps <ArrowRight aria-hidden="true" /></a></div>
         </article>
         <article className="contact-reveal">
           <Phone aria-hidden="true" />
@@ -59,12 +56,12 @@ export default function ContactPage() {
         <div className="contact-map-frame contact-reveal">
           <iframe
             title="Mapa de referencia de la oficina de Businessman Advisor en La Paz"
-            src={mapEmbedUrl}
+            src={office.mapEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
-          <a className="contact-map-link" href={mapUrl} rel="noreferrer" target="_blank">Ver indicaciones <ArrowRight aria-hidden="true" /></a>
+          <a className="contact-map-link" href={office.mapUrl} rel="noreferrer" target="_blank">Ver indicaciones <ArrowRight aria-hidden="true" /></a>
         </div>
         <p className="contact-map-disclaimer contact-reveal">Dirección publicada por Businessman SRL en su web oficial.</p>
       </section>
